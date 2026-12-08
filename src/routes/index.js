@@ -1,4 +1,4 @@
-import { listLooks, getLook } from '../controllers/look-controller.js';
+import { listLooks, getLook, createLook } from '../controllers/look-controller.js';
 import { sendJson } from '../utils/http.js';
 
 export async function router(req, res) {
@@ -6,7 +6,8 @@ export async function router(req, res) {
 
   if (url.pathname === '/looks') {
     if (req.method === 'GET') return listLooks(req, res, url);
-    return sendJson(res, 405, { error: 'Method not allowed' }, { Allow: 'GET' });
+    if (req.method === 'POST') return createLook(req, res);
+    return sendJson(res, 405, { error: 'Method not allowed' }, { Allow: 'GET, POST' });
   }
 
   // reconhece /looks/ seguido de um número

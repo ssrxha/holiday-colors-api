@@ -21,3 +21,16 @@ export async function findLookById(id) {
   const [rows] = await pool.execute(selectLooks + ' WHERE looks.id = ?', [id]);
   return rows[0]; // undefined se não existir
 }
+
+export async function colorExists(id) {
+  const [rows] = await pool.execute('SELECT id FROM colors WHERE id = ?', [id]);
+  return rows.length > 0;
+}
+
+export async function insertLook({ title, itemType, occasion, colorId }) {
+  const [result] = await pool.execute(
+    'INSERT INTO looks (title, item_type, occasion, color_id) VALUES (?, ?, ?, ?)',
+    [title.trim(), itemType, occasion, colorId]
+  );
+  return findLookById(result.insertId);
+}

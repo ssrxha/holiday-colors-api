@@ -1,5 +1,6 @@
-import { findAllLooks, findLookById } from '../models/look-model.js';
-import { sendJson } from '../utils/http.js';
+import { findAllLooks, findLookById, colorExists, insertLook } from '../models/look-model.js';
+import { validateLook } from '../validators/look-validator.js';
+import { sendJson, readJsonBody } from '../utils/http.js';
 
 export async function listLooks(req, res, url) {
   const color = url.searchParams.get('color');
@@ -21,4 +22,23 @@ export async function getLook(req, res, id) {
   }
 
   sendJson(res, 200, look);
+}
+
+export async function createLook(req, res) {
+  let data;
+  try {
+    data = await readJsonBody(req);
+  } catch {
+    return sendJson(res, 400, { error: 'Invalid JSON' });
+  }
+
+  const error = validateLook(data);
+  if (error) return sendJson(res, 400, { error });
+
+  if (!(await colorExists(data.colorId))) {
+    return sendJson(res, 400, { error: 'Color not found' });
+  }
+
+  const look = await insertLook(data);
+  sendJson(res, 201, look); // 201 = criado
 }
