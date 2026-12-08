@@ -1,4 +1,4 @@
-import { findAllLooks } from '../models/look-model.js';
+import { findAllLooks, findLookById } from '../models/look-model.js';
 import { sendJson } from '../utils/http.js';
 
 export async function listLooks(req, res, url) {
@@ -11,4 +11,14 @@ export async function listLooks(req, res, url) {
 
   const looks = await findAllLooks(color);
   sendJson(res, 200, looks);
+}
+
+export async function getLook(req, res, id) {
+  const look = await findLookById(id);
+
+  if (!look) {
+    return sendJson(res, 404, { error: 'Look not found' });
+  }
+
+  sendJson(res, 200, look);
 }
