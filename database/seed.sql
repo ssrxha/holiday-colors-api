@@ -1,18 +1,19 @@
 USE holiday_colors;
 
+-- As cores vêm primeiro, porque os looks apontam para elas
 INSERT INTO colors (id, name, meaning) VALUES
-  (1, 'White', 'Peace'),
-  (2, 'Yellow', 'Prosperity'),
-  (3, 'Red', 'Passion'),
-  (4, 'Green', 'Hope'),
-  (5, 'Gold', 'Wealth'),
-  (6, 'Pink', 'Love');
+  (1, 'Branco', 'Paz'),
+  (2, 'Amarelo', 'Prosperidade'),
+  (3, 'Vermelho', 'Paixão'),
+  (4, 'Verde', 'Esperança'),
+  (5, 'Dourado', 'Riqueza'),
+  (6, 'Rosa', 'Amor');
 
 INSERT INTO looks (title, item_type, occasion, color_id) VALUES
-  ('White linen dress', 'clothing', 'new_year', 1),
-  ('Pearl earrings', 'accessory', 'new_year', 1),
-  ('Yellow satin top', 'clothing', 'new_year', 2),
-  ('Classic red lipstick', 'makeup', 'christmas', 3),
-  ('Green eyeliner', 'makeup', 'christmas', 4),
-  ('Gold glitter eyeshadow', 'makeup', 'new_year', 5),
-  ('Pink blush', 'makeup', 'new_year', 6);
+  ('Vestido branco de linho', 'clothing', 'new_year', 1),
+  ('Brincos de pérola', 'accessory', 'new_year', 1),
+  ('Blusa amarela de cetim', 'clothing', 'new_year', 2),
+  ('Batom vermelho clássico', 'makeup', 'christmas', 3),
+  ('Delineador verde', 'makeup', 'christmas', 4),
+  ('Sombra dourada com glitter', 'makeup', 'new_year', 5),
+  ('Blush rosa', 'makeup', 'new_year', 6);
