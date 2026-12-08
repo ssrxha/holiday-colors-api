@@ -1,0 +1,28 @@
+{
+  "name": "holiday-colors-api",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/server.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ssrxha/holiday-colors-api.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/ssrxha/holiday-colors-api/issues"
+  },
+  "homepage": "https://github.com/ssrxha/holiday-colors-api#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "mysql2": "^3.26.1"
+  }
+}
