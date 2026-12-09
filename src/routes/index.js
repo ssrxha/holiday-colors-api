@@ -1,4 +1,4 @@
-import { listLooks, getLook, createLook } from '../controllers/look-controller.js';
+import { listLooks, getLook, createLook, editLook, removeLook } from '../controllers/look-controller.js';
 import { sendJson } from '../utils/http.js';
 
 export async function router(req, res) {
@@ -15,7 +15,9 @@ export async function router(req, res) {
 
   if (match) {
     if (req.method === 'GET') return getLook(req, res, match[1]);
-    return sendJson(res, 405, { error: 'Method not allowed' }, { Allow: 'GET' });
+    if (req.method === 'PUT') return editLook(req, res, match[1]);
+    if (req.method === 'DELETE') return removeLook(req, res, match[1]);
+    return sendJson(res, 405, { error: 'Method not allowed' }, { Allow: 'GET, PUT, DELETE' });
   }
 
   sendJson(res, 404, { error: 'Route not found' });

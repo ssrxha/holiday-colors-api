@@ -34,3 +34,16 @@ export async function insertLook({ title, itemType, occasion, colorId }) {
   );
   return findLookById(result.insertId);
 }
+
+export async function updateLook(id, { title, itemType, occasion, colorId }) {
+  await pool.execute(
+    'UPDATE looks SET title = ?, item_type = ?, occasion = ?, color_id = ? WHERE id = ?',
+    [title.trim(), itemType, occasion, colorId, id]
+  );
+  return findLookById(id);
+}
+
+export async function deleteLook(id) {
+  const [result] = await pool.execute('DELETE FROM looks WHERE id = ?', [id]);
+  return result.affectedRows > 0; // false se o id não existia
+}
