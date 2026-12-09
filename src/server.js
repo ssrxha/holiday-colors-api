@@ -8,7 +8,7 @@ const server = http.createServer(async (req, res) => {
     await router(req, res);
   } catch (error) {
     console.error(error);
-    sendJson(res, 500, { error: 'Internal server error' }); // não derruba o servidor
+    sendJson(res, 500, { error: 'Internal server error' });
   }
 });
 

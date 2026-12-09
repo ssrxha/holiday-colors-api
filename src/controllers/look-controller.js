@@ -2,7 +2,6 @@ import { findAllLooks, findLookById, colorExists, insertLook, updateLook, delete
 import { validateLook } from '../validators/look-validator.js';
 import { sendJson, readJsonBody } from '../utils/http.js';
 
-// lê e confere o corpo; se tiver erro, já responde 400 e devolve null
 async function readValidLook(req, res) {
   let data;
   try {
@@ -66,6 +65,6 @@ export async function removeLook(req, res, id) {
   const removed = await deleteLook(id);
   if (!removed) return sendJson(res, 404, { error: 'Look not found' });
 
-  res.writeHead(204); // apagado: resposta sem corpo
+  res.writeHead(204);
   res.end();
 }

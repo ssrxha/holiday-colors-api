@@ -1,6 +1,5 @@
 import pool from '../config/db.js';
 
-// SELECT com JOIN usado pelas duas consultas
 const selectLooks = `
   SELECT looks.id, looks.title, looks.item_type AS itemType, looks.occasion,
          looks.color_id AS colorId, colors.name AS color, colors.meaning
@@ -45,5 +44,5 @@ export async function updateLook(id, { title, itemType, occasion, colorId }) {
 
 export async function deleteLook(id) {
   const [result] = await pool.execute('DELETE FROM looks WHERE id = ?', [id]);
-  return result.affectedRows > 0; // false se o id não existia
+  return result.affectedRows > 0;
 }

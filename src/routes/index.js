@@ -10,7 +10,6 @@ export async function router(req, res) {
     return sendJson(res, 405, { error: 'Method not allowed' }, { Allow: 'GET, POST' });
   }
 
-  // reconhece /looks/ seguido de um número
   const match = url.pathname.match(/^\/looks\/(\d+)$/);
 
   if (match) {

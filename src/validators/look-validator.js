@@ -1,7 +1,6 @@
 const itemTypes = ['clothing', 'makeup', 'accessory'];
 const occasions = ['christmas', 'new_year'];
 
-// devolve a mensagem de erro, ou null se estiver tudo certo
 export function validateLook(data) {
   if (!data || typeof data !== 'object') return 'Invalid body';
 

@@ -1,6 +1,5 @@
 USE holiday_colors;
 
--- As cores vêm primeiro, porque os looks apontam para elas
 INSERT INTO colors (id, name, meaning) VALUES
   (1, 'Branco', 'Paz'),
   (2, 'Amarelo', 'Prosperidade'),

@@ -6,5 +6,5 @@ try {
 } catch (error) {
   console.error('Database connection failed:', error.message);
 } finally {
-  await pool.end(); // fecha as conexões para o script terminar
+  await pool.end();
 }
